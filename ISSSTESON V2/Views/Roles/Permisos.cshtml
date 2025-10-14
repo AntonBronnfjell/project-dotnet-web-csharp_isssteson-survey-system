@@ -1,0 +1,140 @@
+﻿@model ISSSTESON_V2.Models.Roles
+
+@{
+    ViewBag.Title = "Permisos";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <br />
+        <h4>Editar permisos de rol</h4>
+        <hr />
+
+        <div class="form-group">
+            <span class="label h5">Rol: </span> @Html.DisplayFor(model => model.Descripcion)
+
+        </div>
+
+        <div class="form-group">
+            <span class="label h5">Permisos actuales: </span>
+            <ul>
+                @foreach (var person in ViewBag.Permisos)
+                {
+                    <li>@person</li>
+                }
+            </ul>
+
+        </div>
+        <div class="form-group">
+            <span class="label h5">Actualizar permisos: </span>
+
+            <div>
+                <div class="form-check">
+                    <label class="form-check-label">
+                        <input type="checkbox" class="cb" value="Encuestas"> Encuestas
+                    </label>
+                </div>
+                <div class="form-check">
+                    <label class="form-check-label">
+                        <input type="checkbox" class="cb" value="Administrar usuarios"> Administrar usuarios
+                    </label>
+                </div>
+                <div class="form-check">
+                    <label class="form-check-label">
+                        <input type="checkbox" class="cb" value="Administrar departamentos"> Administrar departamentos
+                    </label>
+                </div>
+                <div class="form-check">
+                    <label class="form-check-label">
+                        <input type="checkbox" class="cb" value="Reportes"> Reportes
+                    </label>
+                </div>
+                <div class="form-check">
+                    <label class="form-check-label">
+                        <input type="checkbox" class="cb" value="Aplicar encuestas"> Aplicar encuestas
+                    </label>
+                </div>
+                <div class="form-check">
+                    <label class="form-check-label">
+                        <input type="checkbox" class="cb" value="Administrar roles"> Administrar roles
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <br />
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input onclick="sendID('@Model.Descripcion.ToString()',@Model.ID_Rol)" value="Save" class="btn btn-primary" />
+            </div>
+        </div>
+    </div>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>
+
+
+<div class="modal fade slide-right" id="modalDelete" tabindex="-1" role="dialog" aria-labelledby="modalDelete" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content-wrapper">
+            <div class="modal-content table-block">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true"><i class="pg-close fs-14"></i></button>
+                <div class="modal-body v-align-middle text-center   ">
+                    <h5 class="text-primary ">¿Seguro que desea actualizar los permisos del usuario <span id="lblUserName"></span> con ID: <span id="lblUserId"></span>?</h5>
+                    <br>
+                    <button type="button" class="btn btn-primary btn-block" onclick="post($('#lblUserId').text())" data-dismiss="modal">Actualizar</button>
+                    <button type="button" class="btn btn-default btn-block" data-dismiss="modal">Cancel</button>
+
+                </div>
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
+
+<script>
+
+    function sendID(name, id) {
+        $("#modalDelete").modal();
+        $("#lblUserName").text(name);
+        $("#lblUserId").text(id);
+    }
+
+    function post(_id) {
+        var checkboxes_value = [];
+        //var id_ = $("#lblUserId").val();
+        $('.cb').each(function () {
+            //if($(this).is(":checked")) {
+            if (this.checked) {
+                checkboxes_value.push($(this).val());
+            }
+        });
+        checkboxes_value = checkboxes_value.toString();
+
+        $.ajax({
+            type: 'POST',
+            url: '@Url.Action("Permisos", "Roles")',
+            data: { id: _id , checkboxes_value: checkboxes_value },
+            contenttype: "application/json; charset=utf-8",
+            success: function (response) {
+                location.reload();
+            }
+        });
+    };
+
+</script>

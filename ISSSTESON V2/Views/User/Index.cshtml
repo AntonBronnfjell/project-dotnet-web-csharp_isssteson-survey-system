@@ -1,0 +1,99 @@
+﻿@model IEnumerable<ISSSTESON_V2.Models.Usuarios>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+    <br />
+<h2>Lista de usuarios</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table table-hover text-center animated fadeIn" id="table" style="width:100%">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Nombre)
+        </th>
+
+        <th>
+            <label>Departamento</label>
+        </th>
+        <th>
+            <label>Rol</label>
+        </th>
+
+        <th>
+            @Html.DisplayNameFor(model => model.Contraseña)
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td> 
+                @Html.DisplayFor(modelItem => item.Nombre)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.Departamentos.Descripcion)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Roles.Descripcion)
+            </td>
+            
+            <td>
+                @Html.DisplayFor(modelItem => item.Contraseña)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { id = item.ID_Usuario }) |
+                @*@Html.ActionLink("Permisos", "Permisos", new { id = item.ID_Usuario }) |*@
+                <button class="btn-link" onclick="sendID(@item.ID_Usuario)" id="btDelete"> Delete</button>
+            </td>
+        </tr>
+    }
+
+</table>
+
+
+<div class="modal fade slide-right" id="modalDelete" tabindex="-1" role="dialog" aria-labelledby="modalDelete" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content-wrapper">
+            <div class="modal-content table-block">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true"><i class="pg-close fs-14"></i></button>
+                <div class="modal-body v-align-middle text-center   ">
+                    <h5 class="text-primary ">¿Seguro que desea eliminar el usuario <span id="lblUserId"></span>?</h5>
+                    <br>
+                    <button type="button" class="btn btn-primary btn-block" onclick="deleteUser($('#lblUserId').text())" data-dismiss="modal">Eliminar</button>
+                    <button type="button" class="btn btn-default btn-block" data-dismiss="modal">Cancel</button>
+
+                </div>
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+<script>
+
+    function sendID(id) {
+        $("#modalDelete").modal();
+        $("#lblUserId").text(id);
+    }
+
+    function deleteUser (_id) {
+        $.ajax({
+            type: 'POST',
+            url: '@Url.Action("Delete", "User")',
+            data: { id: _id },
+            contenttype: "application/json; charset=utf-8",
+            success: function (response) {
+                location.reload();
+            }
+        });
+    }
+
+</script>

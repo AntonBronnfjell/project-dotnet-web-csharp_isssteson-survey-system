@@ -1,0 +1,66 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Mi aplicación ASP.NET</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+</head>
+<body>
+    <div class="w3-card-2 topnav notranslate" id="topnav" style="position: fixed; top: 0px;">
+        <div style="overflow:auto;">
+            <nav class="navbar bg-ISSS navbar-dark navbar-expand-sm fixed-top">
+                <a class="navbar-brand" href="javascript:void(0)">
+                    <img src="~/Scripts/src/logo.png" alt="logo" style="width:40px;margin-top:-5px">
+                </a>
+                <!-- Links -->
+                <div class="collapse navbar-collapse" id="navb">
+                    <ul class="navbar-nav mr-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#">Principal</a>
+                        </li>
+
+                        <li class="nav-item dropdown active">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbardrop" data-toggle="dropdown">
+                                Encuestas
+                            </a>
+                        </li>
+
+                        <li class="nav-item dropdown active">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbardrop" data-toggle="dropdown">
+                                Administración
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active " href="#">Reportes</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active " href="#">Capturar Encuesta</a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+
+    </div>
+
+    <div class="container body-content">
+        @RenderBody()
+        <hr />
+        <footer>
+            <p>&copy; @DateTime.Now.Year - ISSSTESON</p>
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

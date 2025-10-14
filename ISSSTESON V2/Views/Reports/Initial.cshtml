@@ -1,0 +1,61 @@
+﻿
+@model IEnumerable<MVC_SQL.Models.Folios_Encuestas>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<html>
+<head>
+    <title>Reportes</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"></script>
+    <style>
+        h1 {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid ">
+        <h1>Reportes</h1>
+        <table class="table">
+            <tr>
+                <th>
+                    Encuestas
+                </th>
+            </tr>
+            @foreach (var Encuesta in Model)
+            {
+                <tr>
+                    <td>
+                        @Encuesta.encuestaNombre
+                    </td>
+                    <td>
+                        <a href="/Reports/GenerarDashboard?Folio=@Encuesta.encuestaFolio&Nombre=@Encuesta.encuestaNombre">Dashboard </a>
+                    </td>
+                    <td>
+                        <a href="/Reports/GraficaDeBarrasHorizontal?Folio=@Encuesta.encuestaFolio&Nombre=@Encuesta.encuestaNombre ">Graficas de barras horizontales</a>
+                    </td>
+                    <td>
+                        <a href="/Reports/GraficaDeBarrasVertical?Folio=@Encuesta.encuestaFolio&Nombre=@Encuesta.encuestaNombre">Graficas de barras verticales</a>
+                    </td>
+                    <td>
+                        <a href="/Reports/GraficaDePastel?Folio=@Encuesta.encuestaFolio&Nombre=@Encuesta.encuestaNombre">Graficas de pastel</a>
+                    </td>
+                    <td>
+                        <a href="/Reports/GraficaDeDona?Folio=@Encuesta.encuestaFolio&Nombre=@Encuesta.encuestaNombre">Graficas de dona</a>
+                    </td>
+                </tr>
+            }
+
+        </table>
+    </div>
+
+</body>
+</html>
+

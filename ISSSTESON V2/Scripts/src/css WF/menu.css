@@ -1,0 +1,52 @@
+﻿* {
+    margin: 0px;
+    padding: 0px;
+}
+
+#menu-wrapper, li ul {
+    background: #87232F;
+    font-size: 16px;
+}
+
+    #menu-wrapper ul {
+        list-style: none;
+    }
+
+        #menu-wrapper ul li {
+            padding: 10px 10px;
+        }
+
+#hmenu {
+    width: 800px;
+    margin: 0px auto;
+}
+
+    #hmenu a {
+        color: #FFFFFF;
+        text-decoration: none;
+        font-family: Arial;
+    }
+
+    #hmenu > li {
+        display: inline-block;
+    }
+
+        #hmenu > li > a {
+            display: block;
+            padding: 10px 5px;
+            width: auto;
+        }
+
+li ul {
+    position: absolute;
+    display: none;
+}
+
+.sub-menu a {
+    display: block;
+    padding: 0px 5px;
+}
+
+li:hover ul {
+    display: block;
+}

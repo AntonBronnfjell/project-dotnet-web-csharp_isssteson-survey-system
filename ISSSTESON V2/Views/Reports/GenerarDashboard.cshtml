@@ -1,0 +1,128 @@
+﻿
+@{
+    MVC_SQL.Models.Datos Data = ViewBag.Encuesta;
+    string NombreEncuesta = ViewBag.NombreEncuesta;
+}
+@{
+    Layout = null;
+}
+@{
+        string customSeriesColor = "<Chart BackColor=\"Transparent\" BackGradientStyle=\"Center\" BackSecondaryColor=\"White\" " +
+            "BorderColor=\"205, 205, 205\" BorderlineDashStyle=\"Solid\" BorderWidth=\"2\" Palette=\"Pastel\">\r\n <ChartAreas>\r\n " +
+            "<ChartArea Name=\"Default\" _Template_=\"All\" BackColor=\"255, 255, 255, 255\" BackGradientStyle=\"Center\" BackSecondaryColor=\"White\" " +
+            "BorderColor=\"64, 64, 64, 64\" BorderDashStyle=\"Solid\" ShadowColor=\"Transparent\" /> \r\n </ChartAreas>\r\n <Legends>\r\n " +
+            "<Legend _Template_=\"All\" BackColor=\"Transparent\" Font=\"Trebuchet MS, 40pt, style=Bold\" IsTextAutoFit=\"False\" /> \r\n </Legends>\r\n " +
+            "<BorderSkin SkinStyle=\"Emboss\" /> \r\n </Chart>";
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Dashboard @NombreEncuesta</title>
+</head>
+<body>
+    <div class="container-fluid">
+        <h1>Dashboard @NombreEncuesta</h1>
+        <table style="table-layout: fixed">
+            <colgroup>
+                <col span="1" style="width: 60%" />
+                <col span="3" style="width: 100%" />
+            </colgroup>
+            <tr>
+                <th>
+                    Encuestas
+                </th>
+                <th>
+                    Graficas
+                </th>
+            </tr>
+            @for (int Preguntas = 0; Preguntas < Data.preguntaNombres.Count; Preguntas++)
+            {
+                List<string> List_Preguntas = new List<string>();
+                List<List<int>> Lista_respuestas = new List<List<int>>();
+                string Pregunta_string = "";
+                List<string> List_Preguntas2 = new List<string>();
+                List<List<int>> Lista_respuestas2 = new List<List<int>>();
+                string Pregunta_string2 = "";
+                int TotalRespuestas = 0;
+                for (int Pregun = 0; Pregun < Data.preguntaNombres[Preguntas].Count; Pregun++)
+                {
+                    Pregunta_string2 = Data.preguntaNombres[Preguntas][Pregun].ToString();
+                    List<int> Ind_Respuestas = new List<int>();
+                    for (int Resp = 0; Resp < Data.Respuestas_string[Preguntas].Count; Resp++)
+                    {
+                        string[] Palabras2 = Data.Respuestas_string[Preguntas][Resp].ToString().Split(' ');
+                        string BuiltWord2 = "";
+                        bool mooded = false;
+                        if (Palabras2.Length > 5)
+                        {
+                            for (int i = 0; i < Palabras2.Length; i++)
+                            {
+                                BuiltWord2 += Palabras2[i] + " ";
+                                if (i % 5 == 0)
+                                {
+                                    BuiltWord2 += "\n";
+                                    mooded = true;
+                                }
+                            }
+                        }
+                        if (mooded) { List_Preguntas2.Add((BuiltWord2 + "\n" + "Total: " + @Data.Respuestas[Preguntas][Resp].ToString())); }
+                        else { List_Preguntas2.Add(@Data.Respuestas_string[Preguntas][Resp].ToString() + "\n" + "Total: " + @Data.Respuestas[Preguntas][Resp].ToString()); }
+
+                        Ind_Respuestas.Add(@Data.Respuestas[Preguntas][Resp]);
+                    }
+                    Lista_respuestas2.Add(Ind_Respuestas);
+                }
+                var Grafica = new Chart(width: 800, height: 500, theme: @customSeriesColor)
+                                    .AddTitle(Pregunta_string)
+                                    .AddSeries(chartType: "Doughnut",
+                                    name: Data.preguntaNombres[Preguntas][0],
+                                    xValue: List_Preguntas2,
+                                    yValues: Lista_respuestas2[0]);
+
+                for (int Pregun = 0; Pregun < Data.preguntaNombres[Preguntas].Count; Pregun++)
+                {
+                    string Span = ((@Data.Respuestas_string[Pregun].Count * 2) - 0.5).ToString();
+                    <tr>
+                        <td> <h2>@Data.preguntaNombres[Preguntas][Pregun].ToString()</h2></td>
+                        <td rowspan="@Span"><p style="text-indent:200px"><img src="@String.Format("data:image/png;base64,{0}", Convert.ToBase64String(Grafica.GetBytes()))" /></p></td>
+                    </tr>
+                    Pregunta_string = Data.preguntaNombres[Preguntas][Pregun].ToString();
+                    List<int> Ind_Respuestas = new List<int>();
+                    for (int Resp = 0; Resp < Data.Respuestas_string[Preguntas].Count; Resp++)
+                    {
+                        <tr>
+                            <td><h4 style=" text-indent: 40px; line-height:0.8">&bull; @Data.Respuestas_string[Preguntas][Resp].ToString()</h4></td>
+                        </tr>
+                        <tr>
+                            <td><p style="text-indent: 80px"> Total de respuestas: @Data.Respuestas[Preguntas][Resp]</p></td>
+                        </tr>
+                        string[] Palabras = Data.Respuestas_string[Preguntas][Resp].ToString().Split(' ');
+                        string BuiltWord = "";
+                        bool mooded = false;
+                        if (Palabras.Length > 5)
+                        {
+                            for (int i = 0; i < Palabras.Length; i++)
+                            {
+                                BuiltWord += Palabras[i] + " ";
+                                if (i % 5 == 0)
+                                {
+                                    BuiltWord += "\n";
+                                    mooded = true;
+                                }
+                            }
+                        }
+                        if (mooded) { List_Preguntas.Add((BuiltWord + "\n" + "Total: " + @Data.Respuestas[Preguntas][Resp].ToString())); }
+                        else { List_Preguntas.Add(@Data.Respuestas_string[Preguntas][Resp].ToString() + "\n" + "Total: " + @Data.Respuestas[Preguntas][Resp].ToString()); }
+
+                        Ind_Respuestas.Add(@Data.Respuestas[Preguntas][Resp]);
+                    }
+                    Lista_respuestas.Add(Ind_Respuestas);
+                }
+            }
+        </table>
+    </div>
+</body>
+</html>
